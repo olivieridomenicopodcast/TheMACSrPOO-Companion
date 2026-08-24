@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TheMACSrPOO — Idee & Album</title>
+<meta name="theme-color" content="#14100f">
+<link rel="manifest" href="manifest.webmanifest" id="manifestLink">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14100f;
+  --bg-alt:#1b1513;
+  --surface:#201916;
+  --surface-2:#2a201c;
+  --line:#3a2d27;
+  --text:#ede7e0;
+  --muted:#9c8f86;
+  --blood:#a3271e;
+  --blood-bright:#d8392c;
+  --amber:#d98c3f;
+  --amber-dim:#8a5c2c;
+  --ok:#5fae66;
+  --err:#d8392c;
+  --warn:#d9b23f;
+  --radius:10px;
+  --shadow:0 6px 20px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(ellipse at top, #241a16 0%, var(--bg) 55%);
+  color:var(--text);
+  font-family:'Work Sans',sans-serif;
+  min-height:100vh;
+  padding-bottom:84px;
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,.display{
+  font-family:'Teko',sans-serif;
+  font-weight:600;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  color:var(--text);
+  margin:0;
+}
+.mono{font-family:'JetBrains Mono',monospace;}
+button{font-family:inherit;}
+a{color:var(--amber);}
+
+/* header */
+header.top{
+  padding:22px 16px 14px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(163,39,30,.12), transparent 70%);
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(6px);
+}
+header.top .eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:.18em;
+  color:var(--amber);
+  text-transform:uppercase;
+}
+header.top h1{font-size:34px;line-height:1;margin-top:2px;}
+header.top .sub{color:var(--muted);font-size:13px;margin-top:4px;}
+
+/* waveform divider - signature element */
+.wave{
+  width:100%;height:22px;margin:0 0 4px;
+  display:block;
+}
+.wave path{
+  stroke:var(--blood-bright);
+  stroke-width:2;
+  fill:none;
+  opacity:.75;
+}
+
+main{padding:16px;max-width:720px;margin:0 auto;}
+
+/* album folder strip */
+.album-strip{
+  display:flex;gap:8px;overflow-x:auto;
+  padding:4px 2px 10px;
+  scrollbar-width:none;
+}
+.album-strip::-webkit-scrollbar{display:none;}
+.album-chip{
+  flex:none;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--muted);
+  font-family:'Teko',sans-serif;
+  font-size:18px;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.album-chip.active{
+  border-color:var(--blood-bright);
+  color:var(--text);
+  background:linear-gradient(180deg, rgba(163,39,30,.28), rgba(163,39,30,.06));
+  box-shadow:0 0 0 1px rgba(163,39,30,.35) inset;
+}
+.album-chip.add{
+  color:var(--amber);
+  border-style:dashed;
+}
+
+/* tabs */
+.tabs{
+  display:flex;gap:6px;margin:6px 0 16px;
+  border-bottom:1px solid var(--line);
+}
+.tab-btn{
+  flex:1;
+  background:none;border:none;
+  color:var(--muted);
+  padding:10px 6px 12px;
+  font-family:'Teko',sans-serif;
+  font-size:19px;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  cursor:pointer;
+  border-bottom:2px solid transparent;
+  position:relative;top:1px;
+}
+.tab-btn.active{
+  color:var(--text);
+  border-bottom-color:var(--blood-bright);
+}
+.tab-btn .count{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--amber-dim);
+  margin-left:4px;
+}
+
+/* section header */
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px;
+}
+.section-head h2{font-size:22px;color:var(--amber);}
+.section-hint{color:var(--muted);font-size:12.5px;margin:-6px 0 14px;line-height:1.5;}
+
+.btn{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:8px;
+  padding:8px 12px;
+  font-size:13px;
+  cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn:active{transform:translateY(1px);}
+.btn.primary{
+  border-color:var(--blood-bright);
+  background:linear-gradient(180deg, rgba(163,39,30,.35), rgba(163,39,30,.12));
+}
+.btn.ghost{background:none;}
+.btn.small{padding:5px 9px;font-size:12px;}
+.btn.icon{padding:6px 8px;}
+.btn.danger{color:#e8938c;border-color:#5c2a26;}
+
+/* idea card */
+.card-list{display:flex;flex-direction:column;gap:10px;}
+.idea-card, .track-card, .song-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:12px 12px 10px;
+  box-shadow:var(--shadow);
+}
+.idea-card{border-left:3px solid var(--amber-dim);}
+.idea-top{display:flex;gap:8px;align-items:flex-start;}
+.idea-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--muted);
+  margin-top:4px;min-width:20px;
+}
+textarea.field{
+  width:100%;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:7px;
+  color:var(--text);
+  font-family:'Work Sans',sans-serif;
+  font-size:14.5px;
+  line-height:1.45;
+  padding:9px 10px;
+  resize:vertical;
+  min-height:44px;
+}
+input.field{
+  width:100%;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:7px;
+  color:var(--text);
+  font-size:13.5px;
+  padding:8px 10px;
+}
+input.field.mono, textarea.field.mono{font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+.meta-row{
+  display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;
+}
+.meta-field{flex:1;min-width:120px;}
+.meta-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:3px;display:block;
+}
+.card-actions{
+  display:flex;gap:6px;margin-top:9px;justify-content:flex-end;
+}
+.link-preview{
+  margin-top:6px;font-size:12px;
+}
+.link-preview a{word-break:break-all;}
+
+/* skeleton track */
+.track-card{border-left:3px solid var(--blood-bright);display:flex;gap:10px;}
+.track-num{
+  font-family:'Teko',sans-serif;
+  font-size:26px;color:var(--blood-bright);
+  min-width:34px;text-align:center;
+  padding-top:4px;
+}
+.track-body{flex:1;}
+.reorder-col{display:flex;flex-direction:column;gap:4px;justify-content:center;}
+.reorder-col button{
+  background:var(--surface-2);border:1px solid var(--line);color:var(--muted);
+  border-radius:5px;width:24px;height:22px;font-size:11px;cursor:pointer;line-height:1;
+}
+
+/* song card (microscopio) */
+.song-card{border-left:3px solid #6b6f4a;}
+.song-title-row{display:flex;align-items:center;gap:8px;cursor:pointer;}
+.song-title-row .caret{color:var(--muted);font-size:12px;transition:transform .15s;}
+.song-title-row.open .caret{transform:rotate(90deg);}
+.song-name-input{
+  flex:1;background:none;border:none;color:var(--text);
+  font-family:'Teko',sans-serif;font-size:22px;letter-spacing:.02em;
+  padding:2px 0;
+}
+.song-body{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);}
+.song-body.open{display:block;}
+
+.empty{
+  color:var(--muted);font-size:13.5px;
+  border:1px dashed var(--line);border-radius:var(--radius);
+  padding:20px 14px;text-align:center;
+}
+
+/* sync bar */
+.syncbar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:linear-gradient(0deg, var(--bg) 60%, rgba(20,16,15,.85));
+  border-top:1px solid var(--line);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:10px;justify-content:center;
+  z-index:30;
+  backdrop-filter:blur(8px);
+}
+.syncbar .status{
+  font-family:'JetBrains Mono',monospace;
+  font-size:15px;min-width:18px;text-align:center;
+}
+.status.ok{color:var(--ok);}
+.status.err{color:var(--err);}
+.status.pending{color:var(--warn);}
+.status.idle{color:var(--muted);}
+.sync-btn{
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--text);width:42px;height:42px;border-radius:10px;
+  font-size:17px;cursor:pointer;
+}
+.sync-btn:active{transform:translateY(1px);}
+.sync-label{
+  font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);
+  margin-left:2px;
+}
+
+/* modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(10,7,6,.7);
+  display:none;align-items:flex-end;justify-content:center;z-index:100;
+}
+.modal-backdrop.open{display:flex;}
+.modal{
+  background:var(--bg-alt);border:1px solid var(--line);
+  border-radius:16px 16px 0 0;
+  padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+  width:100%;max-width:520px;max-height:85vh;overflow:auto;
+  box-shadow:0 -10px 30px rgba(0,0,0,.5);
+}
+@media (min-width:560px){
+  .modal-backdrop{align-items:center;}
+  .modal{border-radius:16px;}
+}
+.modal h2{font-size:24px;color:var(--amber);margin-bottom:10px;}
+.modal p{color:var(--muted);font-size:13px;line-height:1.6;}
+.modal .field{margin-bottom:12px;}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;}
+.close-x{
+  position:absolute;top:14px;right:16px;background:none;border:none;
+  color:var(--muted);font-size:20px;cursor:pointer;
+}
+.modal{position:relative;}
+
+/* toast */
+#toast{
+  position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--surface-2);border:1px solid var(--line);
+  padding:9px 16px;border-radius:8px;font-size:13px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:200;
+  max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.small-note{color:var(--muted);font-size:11px;margin-top:14px;line-height:1.5;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="eyebrow">TheMACSrPOO · companion</div>
+  <h1>Idee &amp; Album</h1>
+  <div class="sub">Contenitore idee, scheletri e canzoni al microscopio — prima cella del futuro pile-up creativo.</div>
+</header>
+
+<svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none">
+  <path id="wavePath" d="M0,11 L20,11 L28,3 L36,19 L44,4 L52,18 L60,11 L80,11 L88,2 L94,20 L100,11 L120,11 L128,6 L134,16 L140,11 L400,11" />
+</svg>
+
+<main>
+
+  <div class="album-strip" id="albumStrip"></div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div id="panel"></div>
+
+  <p class="small-note">I dati vivono in questo dispositivo (localStorage). Usa la barra in basso per sincronizzarli con un Gist GitHub privato.</p>
+</main>
+
+<div class="syncbar">
+  <button class="sync-btn" id="btnPull" title="Pull">⬇</button>
+  <div class="status idle" id="syncStatus">•</div>
+  <button class="sync-btn" id="btnPush" title="Push">⬆</button>
+  <button class="sync-btn" id="btnSetup" title="Setup">⚙</button>
+</div>
+
+<div class="modal-backdrop" id="setupModal">
+  <div class="modal">
+    <button class="close-x" id="closeSetup">✕</button>
+    <h2>Sincronizzazione GitHub</h2>
+    <p>Incolla qui il tuo Personal Access Token GitHub (scope <b>gist</b> soltanto). Viene salvato solo su questo dispositivo, mai nel codice.</p>
+    <div class="field">
+      <span class="meta-label">Personal Access Token</span>
+      <input type="password" class="field mono" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+    </div>
+    <p id="gistInfo" style="font-size:12px;"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="btnForget">Dimentica token</button>
+      <button class="btn primary" id="btnSaveToken">Salva e collega</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ============ CONFIG ============ */
+const GIST_FILENAME = 'themacsrpoo_db.json';
+const LS_DB = 'themacsrpoo_db';
+const LS_TOKEN = 'themacsrpoo_gh_token';
+const LS_GIST_ID = 'themacsrpoo_gist_id';
+
+/* ============ SEED DATA ============ */
+function uid(){ return Math.random().toString(36).slice(2,9); }
+const today = new Date().toISOString().slice(0,10);
+
+function seedIdeas(){
+  const raw = [
+    ["Breakdown tipo Trailblazer di Deficit da 2:20 a 3:00, e uno alla Megitsune", ""],
+    ["Usare la melodia su Suno della canzone di Heafy \"no gatto\" che sembra un mezzo breakdown", ""],
+    ["Special con note progressive tipo su Angels dei Within Temptation verso la fine", ""],
+    ["Usa registrazione 179 (cartella: C:\\Users\\nikym\\OneDrive\\Podcast\\Musicidatta\\Audio x Podcast\\x Quinto Album) — possibile assolo lofi: base lo-fi, assolo strappalacrime e ritmica simil-breakdown, rispecchia la parte alla \"I Won't See You Tonight\"", ""],
+    ["Something: intro con suono \"faro di Pesaro\" con le note della ritmica", ""],
+    ["Special tipo Damocles dei Trivium", ""],
+    ["Fare una parte di un brano tipo l'episodio podcast al minuto 18:30", "https://open.spotify.com/episode/4Q3cMdXw7vlx1quqvcDmO5?si=qKOx_BX4QT66ussqcyfARA"],
+    ["Breakdown tipo questo TikTok (⚠️ link non più disponibile, tenerne memoria)", "https://vm.tiktok.com/ZGeJwG9D1/"],
+    ["Pezzo/special tipo sottofondo di Prequel dei Falling In Reverse e Mountains di Hans Zimmer", ""],
+    ["Usa melodia \"Ferie\" (Guitar Pro): parte di assolo alla Descend the Shades of Night", ""],
+    ["Usa arpeggio triste (Guitar Pro) per pezzo alla Farewell to Arms", ""],
+    ["Usa arpeggio dolce da qualche parte (ballata?), magari con file \"Per quinto album\"", ""],
+    ["\"Her Last Sight\": bel riff (Guitar Pro)", ""],
+    ["Registrazione 201, bel riff (cartella: C:\\Users\\nikym\\OneDrive\\Podcast\\Musicidatta\\Audio x Podcast\\x Quinto Album)", ""],
+    ["\"Something\" c'è su Pro Tools con tanto di riff, oppure versione senza riff (cartella: C:\\Users\\nikym\\OneDrive\\Podcast\\Musicidatta\\Audio x Podcast\\x Quinto Album)", ""],
+    ["Registrazione 152, riff losco bellissimo (cartella: C:\\Users\\nikym\\OneDrive\\Podcast\\Musicidatta\\Audio x Podcast\\x Quinto Album), oppure midi su \"idee nuovo album quinto album\"", ""],
+    ["Breakdown pesantissimo alla \"Ronald quando va da Alex\", terribile, con assolo di sax", ""],
+    ["Fai pezzo alla Abiura di Me ma a tema giochi in scatola", ""],
+    ["Ritornello mezzo jumpstyle ma metal, come i synth su \"Tiziano Ferro fa Jumpstyle\" (nei messaggi salvati di WhatsApp)", ""],
+  ];
+  return raw.map(([text,link])=>({id:uid(), text, date: today, link}));
+}
+
+function seedSkeleton(){
+  const raw = [
+    "Canzone alla The Stage, 8 min. Usa parte anzini diritto \"cure AI\" + breakdown per attaccare \"Something\" AI come finale. RICORDATI ARMONICO come su Pro Tools.",
+    "Pezzo intero che ho già (Scavolini)",
+    "Pezzo metalcore già scritto, registrazione 213",
+    "Pezzo AI \"Achille Lauro\" con Rodo",
+    "A Moon and a Star, 4 min",
+    "Beautiful Morning (no Machine Head) — pezzo alla Hans Zimmer/Prequel, epico che introduce \"Svegliatevi\" AI",
+    "Svegliatevi AI",
+    "Ballata 3/4 min sulle città poco blasonate italiane (arpeggio dolce, file \"Per quinto album\") — trovata su AI Music 5.0. Rifalla praticamente uguale ma senza solista durante la strofa: assolo alla fine, con passaggio di chitarra con gli slide presente nella strofa del brano AI",
+    "Chasing Light / Too Far Gone, 5 min (\"TIDUDADIDA'\" NEW — cartella: C:\\Users\\nikym\\OneDrive\\Idee e Tab per album nuovo\\Quinto album), continua con riff dopo",
+    "Introvable Memory, 7 min",
+    "Intro FIXXXER — pezzo da 18 minuti (innamorata / \"I Won't See You Tonight\" / assolo su base lofi). Usa registrazione 179 (cartella: C:\\Users\\nikym\\OneDrive\\Podcast\\Musicidatta\\Audio x Podcast\\x Quinto Album) come base lo-fi per introdurre il pezzo finale — trasforma 179 AI in lofi per la base, poi assolo strappalacrime e ritmica simil-breakdown che rispecchia \"I Won't See You Tonight\" (sfrutta 179 AI per struttura/ritmica). La vera ritmica è su Guitar Pro, coi \"trr trr\". ⚠️ Occhio alla voce nella registrazione 179 (traccia voce).",
+    "A Farewell to Arms, 9 minuti",
+  ];
+  return raw.map((text,i)=>({id:uid(), num:i+1, text}));
+}
+
+function seedSongs(){
+  const ideas = [
+    "Fai parte lofi alla Into the Maze dove farò un grande assolo di chitarra",
+    "Fai parte tipo Silent Yoga (tipo LA e MI) come parte finale, per assolo super epico con anche tappeto di batteria",
+    "Intro canzone 18 min, effetto intro Fixxxer, magari con registrazione \"The Buzzer\"",
+    "Breakdown con NAIMINA mentre fa lo spelling",
+    "Usa entrambi i brani AI tra i messaggi importanti su WhatsApp per fare praticamente una valley di breakdown",
+  ].map(text=>({id:uid(), text, date: today, link:""}));
+  return [{id:uid(), name:"NAIMINA (titolo di lavoro)", open:true, ideas}];
+}
+
+function seedDB(){
+  return {
+    activeAlbumId: 'quinto-album',
+    activeTab: 'idee',
+    albums: [
+      {
+        id:'quinto-album',
+        name:'Quinto Album',
+        ideas: seedIdeas(),
+        skeleton: seedSkeleton(),
+        songs: seedSongs(),
+      }
+    ]
+  };
+}
+
+/* ============ STATE ============ */
+let db = loadDB();
+function loadDB(){
+  try{
+    const raw = localStorage.getItem(LS_DB);
+    if(!raw) { const d = seedDB(); saveDB(d); return d; }
+    return JSON.parse(raw);
+  }catch(e){ return seedDB(); }
+}
+function saveDB(d){
+  db = d || db;
+  localStorage.setItem(LS_DB, JSON.stringify(db));
+}
+
+function activeAlbum(){
+  return db.albums.find(a=>a.id===db.activeAlbumId) || db.albums[0];
+}
+
+/* ============ RENDER: ALBUM STRIP ============ */
+function renderAlbumStrip(){
+  const el = document.getElementById('albumStrip');
+  el.innerHTML = '';
+  db.albums.forEach(a=>{
+    const chip = document.createElement('button');
+    chip.className = 'album-chip' + (a.id===db.activeAlbumId ? ' active':'');
+    chip.textContent = a.name;
+    chip.onclick = ()=>{ db.activeAlbumId = a.id; saveDB(); renderAll(); };
+    el.appendChild(chip);
+  });
+  const addChip = document.createElement('button');
+  addChip.className = 'album-chip add';
+  addChip.textContent = '+ Nuovo album';
+  addChip.onclick = addAlbum;
+  el.appendChild(addChip);
+}
+
+function addAlbum(){
+  const name = prompt('Nome del nuovo album (es. "Sesto album"):');
+  if(!name) return;
+  const alb = {id:uid(), name:name.trim(), ideas:[], skeleton:[], songs:[]};
+  db.albums.push(alb);
+  db.activeAlbumId = alb.id;
+  saveDB();
+  renderAll();
+}
+
+/* ============ RENDER: TABS ============ */
+const TABS = [
+  {key:'idee', label:'Contenitore Idee'},
+  {key:'scheletro', label:'Scheletro Album'},
+  {key:'microscopio', label:'Canzoni al Microscopio'},
+];
+function renderTabs(){
+  const el = document.getElementById('tabs');
+  el.innerHTML = '';
+  const alb = activeAlbum();
+  TABS.forEach(t=>{
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (db.activeTab===t.key ? ' active':'');
+    const count = t.key==='idee' ? alb.ideas.length : t.key==='scheletro' ? alb.skeleton.length : alb.songs.length;
+    btn.innerHTML = t.label + ' <span class="count">'+count+'</span>';
+    btn.onclick = ()=>{ db.activeTab = t.key; saveDB(); renderAll(); };
+    el.appendChild(btn);
+  });
+}
+
+/* ============ RENDER: PANEL ============ */
+function renderPanel(){
+  const panel = document.getElementById('panel');
+  panel.innerHTML = '';
+  const alb = activeAlbum();
+  if(!alb){ panel.innerHTML = '<div class="empty">Nessun album. Creane uno dalla barra sopra.</div>'; return; }
+
+  if(db.activeTab==='idee') renderIdeeTab(panel, alb);
+  else if(db.activeTab==='scheletro') renderScheletroTab(panel, alb);
+  else renderMicroscopioTab(panel, alb);
+}
+
+/* ---- Idee tab ---- */
+function renderIdeeTab(panel, alb){
+  const head = document.createElement('div');
+  head.className = 'section-head';
+  head.innerHTML = `<h2>Contenitore Idee</h2>`;
+  const addBtn = document.createElement('button');
+  addBtn.className = 'btn primary small';
+  addBtn.textContent = '+ Idea';
+  addBtn.onclick = ()=>{
+    alb.ideas.unshift({id:uid(), text:'', date: today, link:''});
+    saveDB(); renderAll();
+  };
+  head.appendChild(addBtn);
+  panel.appendChild(head);
+
+  const hint = document.createElement('div');
+  hint.className = 'section-hint';
+  hint.textContent = 'Idee libere per l\'album: modificabili, cancellabili, spostabili. Ogni idea ha una data (quando è nata) e uno spazio link, sempre pronto.';
+  panel.appendChild(hint);
+
+  const list = document.createElement('div');
+  list.className = 'card-list';
+  if(alb.ideas.length===0){
+    list.innerHTML = '<div class="empty">Ancora nessuna idea qui. Tocca "+ Idea" per buttarne giù una.</div>';
+  } else {
+    alb.ideas.forEach((idea, i)=> list.appendChild(ideaCard(idea, alb.ideas, i)));
+  }
+  panel.appendChild(list);
+}
+
+function ideaCard(idea, arr, i){
+  const card = document.createElement('div');
+  card.className = 'idea-card';
+
+  const top = document.createElement('div');
+  top.className = 'idea-top';
+  const num = document.createElement('div');
+  num.className = 'idea-num mono';
+  num.textContent = '#'+(i+1);
+  const ta = document.createElement('textarea');
+  ta.className = 'field';
+  ta.value = idea.text;
+  ta.placeholder = 'Scrivi l\'idea...';
+  ta.oninput = ()=>{ idea.text = ta.value; saveDB(); };
+  top.appendChild(num);
+  top.appendChild(ta);
+  card.appendChild(top);
+
+  const meta = document.createElement('div');
+  meta.className = 'meta-row';
+  meta.innerHTML = `
+    <div class="meta-field">
+      <span class="meta-label">Data idea</span>
+      <input type="date" class="field" value="${idea.date||today}">
+    </div>
+    <div class="meta-field" style="flex:2;">
+      <span class="meta-label">Link (opzionale)</span>
+      <input type="url" class="field mono" placeholder="https://..." value="${escapeAttr(idea.link||'')}">
+    </div>
+  `;
+  const dateInput = meta.querySelector('input[type=date]');
+  dateInput.onchange = ()=>{ idea.date = dateInput.value; saveDB(); };
+  const linkInput = meta.querySelector('input[type=url]');
+  linkInput.oninput = ()=>{ idea.link = linkInput.value; saveDB(); renderLinkPreview(); };
+  card.appendChild(meta);
+
+  const linkPreviewWrap = document.createElement('div');
+  card.appendChild(linkPreviewWrap);
+  function renderLinkPreview(){
+    linkPreviewWrap.innerHTML = '';
+    if(idea.link){
+      const lp = document.createElement('div');
+      lp.className = 'link-preview';
+      lp.innerHTML = `🔗 <a href="${escapeAttr(idea.link)}" target="_blank" rel="noopener">${escapeHtml(idea.link)}</a>`;
+      linkPreviewWrap.appendChild(lp);
+    }
+  }
+  renderLinkPreview();
+
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+  actions.appendChild(moveButtons(arr, i));
+  const del = document.createElement('button');
+  del.className = 'btn danger small';
+  del.textContent = 'Elimina';
+  del.onclick = ()=>{
+    if(confirm('Eliminare questa idea?')){ arr.splice(i,1); saveDB(); renderAll(); }
+  };
+  actions.appendChild(del);
+  card.appendChild(actions);
+
+  return card;
+}
+
+function moveButtons(arr, i){
+  const wrap = document.createElement('div');
+  wrap.style.display = 'flex';
+  wrap.style.gap = '4px';
+  const up = document.createElement('button');
+  up.className = 'btn ghost icon small';
+  up.textContent = '↑';
+  up.disabled = i===0;
+  up.onclick = ()=>{ if(i>0){ [arr[i-1],arr[i]]=[arr[i],arr[i-1]]; saveDB(); renderAll(); } };
+  const down = document.createElement('button');
+  down.className = 'btn ghost icon small';
+  down.textContent = '↓';
+  down.disabled = i===arr.length-1;
+  down.onclick = ()=>{ if(i<arr.length-1){ [arr[i+1],arr[i]]=[arr[i],arr[i+1]]; saveDB(); renderAll(); } };
+  wrap.appendChild(up); wrap.appendChild(down);
+  return wrap;
+}
+
+/* ---- Scheletro tab ---- */
+function renderScheletroTab(panel, alb){
+  const head = document.createElement('div');
+  head.className = 'section-head';
+  head.innerHTML = `<h2>Scheletro Album</h2>`;
+  const addBtn = document.createElement('button');
+  addBtn.className = 'btn primary small';
+  addBtn.textContent = '+ Traccia';
+  addBtn.onclick = ()=>{
+    alb.skeleton.push({id:uid(), num: alb.skeleton.length+1, text:''});
+    saveDB(); renderAll();
+  };
+  head.appendChild(addBtn);
+  panel.appendChild(head);
+
+  const hint = document.createElement('div');
+  hint.className = 'section-hint';
+  hint.textContent = 'La scaletta del disco, in ordine reale: qui il numero conta davvero. Riordina con le frecce.';
+  panel.appendChild(hint);
+
+  const list = document.createElement('div');
+  list.className = 'card-list';
+  if(alb.skeleton.length===0){
+    list.innerHTML = '<div class="empty">Nessuna traccia ancora. Tocca "+ Traccia".</div>';
+  } else {
+    alb.skeleton.forEach((track,i)=> list.appendChild(trackCard(track, alb.skeleton, i)));
+  }
+  panel.appendChild(list);
+}
+
+function trackCard(track, arr, i){
+  const card = document.createElement('div');
+  card.className = 'track-card';
+
+  const numEl = document.createElement('div');
+  numEl.className = 'track-num mono';
+  numEl.textContent = String(i+1).padStart(2,'0');
+  card.appendChild(numEl);
+
+  const body = document.createElement('div');
+  body.className = 'track-body';
+  const ta = document.createElement('textarea');
+  ta.className = 'field';
+  ta.value = track.text;
+  ta.placeholder = 'Titolo / descrizione della traccia...';
+  ta.oninput = ()=>{ track.text = ta.value; saveDB(); };
+  body.appendChild(ta);
+
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+  const del = document.createElement('button');
+  del.className = 'btn danger small';
+  del.textContent = 'Elimina';
+  del.onclick = ()=>{
+    if(confirm('Eliminare questa traccia dallo scheletro?')){ arr.splice(i,1); saveDB(); renderAll(); }
+  };
+  actions.appendChild(del);
+  body.appendChild(actions);
+  card.appendChild(body);
+
+  const reorder = document.createElement('div');
+  reorder.className = 'reorder-col';
+  const up = document.createElement('button');
+  up.textContent='↑'; up.disabled = i===0;
+  up.onclick = ()=>{ if(i>0){ [arr[i-1],arr[i]]=[arr[i],arr[i-1]]; saveDB(); renderAll(); } };
+  const down = document.createElement('button');
+  down.textContent='↓'; down.disabled = i===arr.length-1;
+  down.onclick = ()=>{ if(i<arr.length-1){ [arr[i+1],arr[i]]=[arr[i],arr[i+1]]; saveDB(); renderAll(); } };
+  reorder.appendChild(up); reorder.appendChild(down);
+  card.appendChild(reorder);
+
+  return card;
+}
+
+/* ---- Microscopio tab ---- */
+function renderMicroscopioTab(panel, alb){
+  const head = document.createElement('div');
+  head.className = 'section-head';
+  head.innerHTML = `<h2>Canzoni al Microscopio</h2>`;
+  const addBtn = document.createElement('button');
+  addBtn.className = 'btn primary small';
+  addBtn.textContent = '+ Canzone';
+  addBtn.onclick = ()=>{
+    alb.songs.unshift({id:uid(), name:'Nuova canzone', open:true, ideas:[]});
+    saveDB(); renderAll();
+  };
+  head.appendChild(addBtn);
+  panel.appendChild(head);
+
+  const hint = document.createElement('div');
+  hint.className = 'section-hint';
+  hint.textContent = 'Una scheda per canzone: dentro, la stessa logica del contenitore idee ma dedicata a quel pezzo.';
+  panel.appendChild(hint);
+
+  const list = document.createElement('div');
+  list.className = 'card-list';
+  if(alb.songs.length===0){
+    list.innerHTML = '<div class="empty">Nessuna canzone al microscopio ancora. Tocca "+ Canzone".</div>';
+  } else {
+    alb.songs.forEach((song,i)=> list.appendChild(songCard(song, alb.songs, i)));
+  }
+  panel.appendChild(list);
+}
+
+function songCard(song, arr, i){
+  const card = document.createElement('div');
+  card.className = 'song-card';
+
+  const titleRow = document.createElement('div');
+  titleRow.className = 'song-title-row' + (song.open ? ' open':'');
+  const caret = document.createElement('span');
+  caret.className = 'caret';
+  caret.textContent = '▸';
+  titleRow.appendChild(caret);
+  const nameInput = document.createElement('input');
+  nameInput.className = 'song-name-input';
+  nameInput.value = song.name;
+  nameInput.placeholder = 'Nome canzone';
+  nameInput.oninput = ()=>{ song.name = nameInput.value; saveDB(); renderTabs(); };
+  nameInput.onclick = (e)=> e.stopPropagation();
+  titleRow.appendChild(nameInput);
+  const countBadge = document.createElement('span');
+  countBadge.className = 'mono';
+  countBadge.style.color = 'var(--muted)';
+  countBadge.style.fontSize = '11px';
+  countBadge.textContent = song.ideas.length + ' idee';
+  titleRow.appendChild(countBadge);
+  titleRow.onclick = ()=>{ song.open = !song.open; saveDB(); renderAll(); };
+  card.appendChild(titleRow);
+
+  const body = document.createElement('div');
+  body.className = 'song-body' + (song.open ? ' open':'');
+
+  const addIdeaBtn = document.createElement('button');
+  addIdeaBtn.className = 'btn small';
+  addIdeaBtn.style.marginBottom = '10px';
+  addIdeaBtn.textContent = '+ Idea per questa canzone';
+  addIdeaBtn.onclick = ()=>{
+    song.ideas.unshift({id:uid(), text:'', date: today, link:''});
+    saveDB(); renderAll();
+  };
+  body.appendChild(addIdeaBtn);
+
+  const list = document.createElement('div');
+  list.className = 'card-list';
+  if(song.ideas.length===0){
+    list.innerHTML = '<div class="empty">Ancora vuota.</div>';
+  } else {
+    song.ideas.forEach((idea,j)=> list.appendChild(ideaCard(idea, song.ideas, j)));
+  }
+  body.appendChild(list);
+
+  const delSongWrap = document.createElement('div');
+  delSongWrap.className = 'card-actions';
+  const delSong = document.createElement('button');
+  delSong.className = 'btn danger small';
+  delSong.textContent = 'Elimina canzone';
+  delSong.onclick = ()=>{
+    if(confirm('Eliminare "'+song.name+'" e tutte le sue idee?')){ arr.splice(i,1); saveDB(); renderAll(); }
+  };
+  delSongWrap.appendChild(delSong);
+  body.appendChild(delSongWrap);
+
+  card.appendChild(body);
+  return card;
+}
+
+function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escapeAttr(s){ return escapeHtml(s); }
+
+function renderAll(){
+  renderAlbumStrip();
+  renderTabs();
+  renderPanel();
+}
+renderAll();
+
+/* ============ TOAST ============ */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2600);
+}
+
+/* ============ GITHUB GIST SYNC ============ */
+const syncStatusEl = document.getElementById('syncStatus');
+function setStatus(state){
+  syncStatusEl.className = 'status ' + state;
+  syncStatusEl.textContent = state==='ok' ? '✓' : state==='err' ? '✗' : state==='pending' ? '⏳' : '•';
+}
+function getToken(){ return localStorage.getItem(LS_TOKEN) || ''; }
+function getGistId(){ return localStorage.getItem(LS_GIST_ID) || ''; }
+
+async function ghFetch(url, opts={}){
+  const token = getToken();
+  if(!token) throw new Error('no-token');
+  const res = await fetch(url, {
+    ...opts,
+    headers: {
+      'Authorization': 'token ' + token,
+      'Accept': 'application/vnd.github+json',
+      ...(opts.headers||{})
+    }
+  });
+  if(!res.ok){
+    const body = await res.text().catch(()=> '');
+    throw new Error('HTTP '+res.status+' '+body.slice(0,200));
+  }
+  return res.json();
+}
+
+async function findExistingGist(){
+  let page = 1;
+  while(page <= 5){
+    const gists = await ghFetch('https://api.github.com/gists?per_page=100&page='+page);
+    if(!gists.length) break;
+    const match = gists.find(g => g.files && g.files[GIST_FILENAME]);
+    if(match) return match.id;
+    if(gists.length < 100) break;
+    page++;
+  }
+  return null;
+}
+
+async function createGist(){
+  const gist = await ghFetch('https://api.github.com/gists', {
+    method:'POST',
+    body: JSON.stringify({
+      description: 'TheMACSrPOO — Idee & Album (companion app)',
+      public: false,
+      files: { [GIST_FILENAME]: { content: JSON.stringify(db, null, 2) } }
+    })
+  });
+  return gist.id;
+}
+
+async function ensureGistId(){
+  let id = getGistId();
+  if(id) return id;
+  const found = await findExistingGist();
+  if(found){ localStorage.setItem(LS_GIST_ID, found); return found; }
+  const created = await createGist();
+  localStorage.setItem(LS_GIST_ID, created);
+  return created;
+}
+
+async function doPull(){
+  if(!getToken()){ toast('Collega prima un token (⚙).'); return; }
+  setStatus('pending');
+  try{
+    const id = await ensureGistId();
+    const gist = await ghFetch('https://api.github.com/gists/'+id);
+    const file = gist.files[GIST_FILENAME];
+    if(!file){ throw new Error('file non trovato nel gist'); }
+    const remote = JSON.parse(file.content);
+    db = remote;
+    saveDB();
+    renderAll();
+    setStatus('ok');
+    toast('Dati scaricati dal Gist ✓');
+  }catch(e){
+    console.error(e);
+    setStatus('err');
+    toast('Pull fallito: ' + e.message);
+  }
+}
+
+async function doPush(){
+  if(!getToken()){ toast('Collega prima un token (⚙).'); return; }
+  setStatus('pending');
+  try{
+    const id = await ensureGistId();
+    await ghFetch('https://api.github.com/gists/'+id, {
+      method:'PATCH',
+      body: JSON.stringify({ files: { [GIST_FILENAME]: { content: JSON.stringify(db, null, 2) } } })
+    });
+    setStatus('ok');
+    toast('Dati caricati sul Gist ✓');
+  }catch(e){
+    console.error(e);
+    setStatus('err');
+    toast('Push fallito: ' + e.message);
+  }
+}
+
+document.getElementById('btnPull').onclick = doPull;
+document.getElementById('btnPush').onclick = doPush;
+
+/* ---- setup modal ---- */
+const setupModal = document.getElementById('setupModal');
+const tokenInput = document.getElementById('tokenInput');
+const gistInfo = document.getElementById('gistInfo');
+function refreshGistInfo(){
+  const id = getGistId();
+  gistInfo.textContent = id
+    ? ('Gist collegato: ' + id + '  ·  file: ' + GIST_FILENAME)
+    : ('Nessun Gist collegato ancora. Verrà cercato/creato automaticamente al primo pull o push.');
+}
+document.getElementById('btnSetup').onclick = ()=>{
+  tokenInput.value = getToken();
+  refreshGistInfo();
+  setupModal.classList.add('open');
+};
+document.getElementById('closeSetup').onclick = ()=> setupModal.classList.remove('open');
+setupModal.onclick = (e)=>{ if(e.target===setupModal) setupModal.classList.remove('open'); };
+
+document.getElementById('btnSaveToken').onclick = async ()=>{
+  const t = tokenInput.value.trim();
+  if(!t){ toast('Incolla un token valido.'); return; }
+  localStorage.setItem(LS_TOKEN, t);
+  setupModal.classList.remove('open');
+  setStatus('pending');
+  try{
+    const id = await ensureGistId();
+    setStatus('ok');
+    toast('Collegato! Gist: ' + id.slice(0,8) + '…');
+    refreshGistInfo();
+  }catch(e){
+    console.error(e);
+    setStatus('err');
+    toast('Collegamento fallito: ' + e.message);
+  }
+};
+
+document.getElementById('btnForget').onclick = ()=>{
+  if(confirm('Rimuovere il token salvato su questo dispositivo?')){
+    localStorage.removeItem(LS_TOKEN);
+    localStorage.removeItem(LS_GIST_ID);
+    tokenInput.value='';
+    setStatus('idle');
+    refreshGistInfo();
+    toast('Token dimenticato.');
+  }
+};
+
+setStatus(getToken() ? 'idle' : 'idle');
+
+/* ============ PWA: install + fallback manifest + service worker ============ */
+function installManifest(){
+  fetch('manifest.webmanifest').then(r=>{ if(!r.ok) throw 0; }).catch(()=>{
+    const link = document.getElementById('manifestLink');
+    const manifest = {
+      name: "TheMACSrPOO — Idee & Album",
+      short_name: "MACSrPOO",
+      start_url: "./index.html",
+      display: "standalone",
+      background_color: "#14100f",
+      theme_color: "#14100f",
+      icons: [{src: canvasIcon(192), sizes:"192x192", type:"image/png"},{src: canvasIcon(512), sizes:"512x512", type:"image/png"}]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+    link.setAttribute('href', URL.createObjectURL(blob));
+  });
+}
+function canvasIcon(size){
+  const c = document.createElement('canvas'); c.width=size; c.height=size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#14100f'; ctx.fillRect(0,0,size,size);
+  ctx.strokeStyle = '#d8392c'; ctx.lineWidth = size*0.04;
+  ctx.beginPath();
+  ctx.moveTo(size*0.15, size*0.55);
+  ctx.lineTo(size*0.35, size*0.35);
+  ctx.lineTo(size*0.45, size*0.65);
+  ctx.lineTo(size*0.65, size*0.3);
+  ctx.lineTo(size*0.85, size*0.55);
+  ctx.stroke();
+  return c.toDataURL('image/png');
+}
+installManifest();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>

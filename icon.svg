@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#241a16"/>
+      <stop offset="100%" stop-color="#14100f"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="88" fill="url(#bg)"/>
+  <rect x="6" y="6" width="500" height="500" rx="84" fill="none" stroke="#3a2d27" stroke-width="4"/>
+  <polyline points="70,300 150,300 185,190 225,370 265,150 305,350 345,240 385,300 442,300"
+    fill="none" stroke="#d8392c" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="70,300 150,300 185,190 225,370 265,150 305,350 345,240 385,300 442,300"
+    fill="none" stroke="#d98c3f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+</svg>

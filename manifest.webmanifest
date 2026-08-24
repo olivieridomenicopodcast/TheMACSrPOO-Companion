@@ -1,0 +1,15 @@
+{
+  "name": "TheMACSrPOO — Idee & Album",
+  "short_name": "MACSrPOO",
+  "description": "Companion app per il progetto solista TheMACSrPOO: contenitore idee, scheletri album e canzoni al microscopio.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14100f",
+  "theme_color": "#14100f",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
